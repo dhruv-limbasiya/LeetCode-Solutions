@@ -4,11 +4,11 @@ with cte as (
         turn,
         sum(weight) over (order by turn) as total_weight
     from queue
-)
+) 
 
 select 
     person_name
-from cte 
+from cte
 where total_weight <= 1000
 order by turn DESC
 limit 1;
