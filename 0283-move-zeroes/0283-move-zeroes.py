@@ -1,12 +1,13 @@
 class Solution:
     def moveZeroes(self, nums: list[int]) -> None:
-        a = 0
+
+        j = 0
 
         for i in range(len(nums)):
             if nums[i] != 0:
-                nums[a] = nums[i]
-                a += 1
+                nums[j] = nums[i]
 
-        while a < len(nums):
-            nums[a] = 0
-            a += 1     
+                j += 1
+
+        for i in range(j, len(nums)):
+            nums[i] = 0
