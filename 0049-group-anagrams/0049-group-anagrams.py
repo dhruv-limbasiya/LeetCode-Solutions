@@ -1,9 +1,13 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        freq = defaultdict(list)
+        freq = {}
 
         for i in strs:
             temp = "".join(sorted(i))
+
+            if temp not in freq:
+                freq[temp] = []
+
             freq[temp].append(i)
-        
+
         return list(freq.values())
