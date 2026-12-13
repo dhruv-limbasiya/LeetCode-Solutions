@@ -4,12 +4,10 @@ class Solution:
         max_profit = 0
 
         for i in prices:
-            current_price = i
-
-            if current_price < buy_price:
-                buy_price = current_price
+            if i < buy_price:
+                buy_price = i
             else:
-                profit = current_price - buy_price
-                max_profit = max(max_profit, profit)
+                profit = i - buy_price
+                max_profit = max(profit, max_profit)
         
         return max_profit
