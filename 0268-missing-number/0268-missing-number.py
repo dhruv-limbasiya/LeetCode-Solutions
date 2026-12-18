@@ -1,9 +1,15 @@
 class Solution:
     def missingNumber(self, nums: list[int]) -> int:
         nums.sort()
+        left = 0
+        right = len(nums) - 1
 
-        for i in range(len(nums)):
-            if nums[i] != i:
-                return i
+        while left <= right:
+            mid = (left + right) // 2 
 
-        return len(nums)        
+            if nums[mid] == mid:
+                left = mid + 1
+            else:
+                right = mid - 1
+        
+        return left
