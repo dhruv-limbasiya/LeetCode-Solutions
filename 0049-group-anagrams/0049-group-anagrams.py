@@ -1,14 +1,13 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        freq = {}
+        ans = {}
 
         for i in strs:
             temp = "".join(sorted(i))
-            
-            if temp not in freq:
-                freq[temp] = []
 
+            if temp not in ans:
+                ans[temp] = []
             
-            freq[temp].append(i)
-        
-        return list(freq.values())
+            ans[temp].append(i)
+
+        return list(ans.values())
