@@ -4,7 +4,10 @@ class Solution:
 
         for i in words:
             ans += i
+            
             if ans == s:
                 return True
-        
+            
+            if len(ans) > len(s):
+                return False
         return False
