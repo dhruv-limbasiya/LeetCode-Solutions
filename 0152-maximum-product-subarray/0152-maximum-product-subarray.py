@@ -1,18 +1,18 @@
 class Solution:
     def maxProduct(self, nums: list[int]) -> int:
         maxi = nums[0]
-        curr_max = nums[0]
-        curr_min = nums[0]
-        
-        for i in range(1, len(nums)):
+        c_max = nums[0]
+        c_min = nums[0]
+
+        for i in range(1,len(nums)):
             num = nums[i]
 
             if num < 0:
-                curr_max, curr_min = curr_min, curr_max
+                c_max, c_min = c_min, c_max
+            
+            c_max = max(num, c_max * num)
+            c_min = min(num, c_min * num)
 
-            curr_max = max(num, curr_max * num)
-            curr_min = min(num, curr_min * num)
-
-            maxi = max(maxi, curr_max)
+            maxi = max(c_max, maxi)
         
         return maxi
