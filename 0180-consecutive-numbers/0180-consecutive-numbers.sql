@@ -2,8 +2,8 @@ with cte as(
     select 
         id,
         num,
-        lag(num, 1) over () as prev1,
-        lag(num, 2) over () as prev2
+        lag(num, 1) over (order by id) as prev1,
+        lag(num, 2) over (order by id) as prev2
     from logs
 )
 
